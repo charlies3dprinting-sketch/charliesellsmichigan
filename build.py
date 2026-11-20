@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 PAGES = ["index", "buy", "sell", "invest", "rent-vs-buy", "about"]
+CUSTOM_DOMAIN = ""  # set to "charliesellsmichigan.com" once the domain's DNS points at GitHub Pages
 FORM_ENDPOINT = "https://formsubmit.co/ajax/youragentcharlie@gmail.com"
 FONTS = "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23053B4B'/%3E"
@@ -77,7 +78,8 @@ def build(out, live):
                     f"{head_bits(meta)}\n</head>\n<body>\n{b}</body>\n</html>\n")
         (out / f"{name}.html").write_text(html)
     if live:
-        (out / "CNAME").write_text("charliesellsmichigan.com\n")
+        if CUSTOM_DOMAIN:
+            (out / "CNAME").write_text(CUSTOM_DOMAIN + "\n")
         (out / ".nojekyll").write_text("")
     print("built", out)
 
