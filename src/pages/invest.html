@@ -1,0 +1,122 @@
+<!--{"title":"Rental Deal Analyzer","description":"Analyze a rental property in Ypsilanti, Ann Arbor or Washtenaw County: cash flow, cap rate, cash-on-cash, DSCR, BRRRR refinance and a 10-year projection.","nav":"invest","scripts":["invest.js"],"cta_title":"Send me the address. I'll run it for real.","cta_text":"I own and manage rentals here. I'll check the rent comps, the non-homestead taxes and what the rehab will actually take before you make an offer.","cta_topic":"Investing"}-->
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Will this rental make money?</h1>
+      <p class="lede">Cash flow, cap rate, cash-on-cash, debt coverage and a BRRRR refinance, worked out the way a landlord would. The example is a modest single-family in Ypsilanti Township. Plug in your deal.</p>
+    </div>
+    {{skyline}}
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Strategy" style="margin-bottom:20px">
+        <button type="button" role="tab" aria-selected="true" data-mode="hold" id="tab-hold">Buy &amp; hold</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="brrrr" id="tab-brrrr">BRRRR</button>
+      </div>
+      <div class="calc">
+        <form class="worksheet" id="deal-form" novalidate>
+          <fieldset>
+            <legend>Purchase</legend>
+            <div class="fields">
+              <div class="field"><label for="d-price">Purchase price</label><div class="input"><span>$</span><input id="d-price" type="number" inputmode="numeric" min="0" step="1000" value="160000"></div></div>
+              <div class="field"><label for="d-rehab">Rehab budget</label><div class="input"><span>$</span><input id="d-rehab" type="number" inputmode="numeric" min="0" step="500" value="8000"></div></div>
+              <div class="field"><label for="d-closing">Closing costs</label><div class="input"><span>$</span><input id="d-closing" type="number" inputmode="numeric" min="0" step="100" value="4000"></div></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Financing</legend>
+            <div class="fields">
+              <div class="field"><label for="d-down">Down payment</label><div class="input"><input id="d-down" type="number" inputmode="decimal" min="0" max="100" step="1" value="25"><span>%</span></div></div>
+              <div class="field"><label for="d-rate">Interest rate</label><div class="input"><input id="d-rate" type="number" inputmode="decimal" min="0" step="0.125" value="7.6"><span>%</span></div><span class="hint">Investment loans usually run about half a point over owner-occupied rates.</span></div>
+            </div>
+            <div class="field"><span class="lbl">Term</span>
+              <div class="chips"><label><input type="radio" name="d-term" value="30" checked><span>30 years</span></label><label><input type="radio" name="d-term" value="15"><span>15 years</span></label></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Income</legend>
+            <div class="fields">
+              <div class="field"><label for="d-rent">Monthly rent, all units</label><div class="input"><span>$</span><input id="d-rent" type="number" inputmode="numeric" min="0" step="25" value="1750"></div></div>
+              <div class="field"><label for="d-other">Other income per month</label><div class="input"><span>$</span><input id="d-other" type="number" inputmode="numeric" min="0" step="10" value="0"></div><span class="hint">Laundry, parking, storage, pet rent.</span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Expenses</legend>
+            <div class="fields">
+              <div class="field"><label for="d-taxes">Property taxes per year</label><div class="input"><span>$</span><input id="d-taxes" type="number" inputmode="numeric" min="0" step="100" value="4800"></div><span class="hint">Rentals pay non-homestead millage. Don't trust the seller's bill if they live there.</span></div>
+              <div class="field"><label for="d-ins">Landlord insurance per year</label><div class="input"><span>$</span><input id="d-ins" type="number" inputmode="numeric" min="0" step="50" value="1200"></div></div>
+              <div class="field"><label for="d-hoa">HOA per month</label><div class="input"><span>$</span><input id="d-hoa" type="number" inputmode="numeric" min="0" step="10" value="0"></div></div>
+              <div class="field"><label for="d-util">Utilities you pay per month</label><div class="input"><span>$</span><input id="d-util" type="number" inputmode="numeric" min="0" step="10" value="0"></div></div>
+              <div class="field"><label for="d-vac">Vacancy</label><div class="input"><input id="d-vac" type="number" inputmode="decimal" min="0" max="100" step="1" value="5"><span>% of rent</span></div></div>
+              <div class="field"><label for="d-rep">Repairs</label><div class="input"><input id="d-rep" type="number" inputmode="decimal" min="0" max="100" step="1" value="5"><span>% of rent</span></div></div>
+              <div class="field"><label for="d-capex">Capital reserves</label><div class="input"><input id="d-capex" type="number" inputmode="decimal" min="0" max="100" step="1" value="5"><span>% of rent</span></div><span class="hint">Roof, furnace, water heater money.</span></div>
+              <div class="field"><label for="d-mgmt">Property management</label><div class="input"><input id="d-mgmt" type="number" inputmode="decimal" min="0" max="100" step="1" value="0"><span>% of rent</span></div><span class="hint">0 if you self-manage. Managers commonly charge 8–10%.</span></div>
+            </div>
+          </fieldset>
+          <fieldset id="brrrr-fields" hidden>
+            <legend>Refinance</legend>
+            <div class="fields">
+              <div class="field"><label for="d-arv">After-repair value</label><div class="input"><span>$</span><input id="d-arv" type="number" inputmode="numeric" min="0" step="1000" value="210000"></div></div>
+              <div class="field"><label for="d-ltv">Refinance loan-to-value</label><div class="input"><input id="d-ltv" type="number" inputmode="decimal" min="0" max="100" step="1" value="75"><span>%</span></div></div>
+              <div class="field"><label for="d-rrate">Refinance rate</label><div class="input"><input id="d-rrate" type="number" inputmode="decimal" min="0" step="0.125" value="7.4"><span>%</span></div></div>
+              <div class="field"><label for="d-rcost">Refinance closing costs</label><div class="input"><span>$</span><input id="d-rcost" type="number" inputmode="numeric" min="0" step="100" value="3500"></div></div>
+              <div class="field"><label for="d-months">Months until refinance</label><div class="input"><input id="d-months" type="number" inputmode="numeric" min="0" max="60" step="1" value="6"></div><span class="hint">Many lenders want 6 months of ownership first.</span></div>
+            </div>
+          </fieldset>
+          <details class="more">
+            <summary>Projection assumptions</summary>
+            <div class="fields">
+              <div class="field"><label for="d-app">Appreciation per year</label><div class="input"><input id="d-app" type="number" inputmode="decimal" step="0.5" value="3"><span>%</span></div></div>
+              <div class="field"><label for="d-rg">Rent growth per year</label><div class="input"><input id="d-rg" type="number" inputmode="decimal" step="0.5" value="3"><span>%</span></div></div>
+              <div class="field"><label for="d-eg">Expense growth per year</label><div class="input"><input id="d-eg" type="number" inputmode="decimal" step="0.5" value="3"><span>%</span></div></div>
+            </div>
+          </details>
+        </form>
+
+        <aside class="readout" aria-live="polite">
+          <div class="stamp" id="stamp"></div>
+          <div class="pair">
+            <div class="big"><span>Monthly cash flow</span><b id="o-cf">$0</b><small id="o-cf-sub"></small></div>
+            <div class="big"><span>Cash-on-cash return</span><b id="o-coc">0%</b><small id="o-coc-sub"></small></div>
+          </div>
+          <dl class="metrics" id="metrics"></dl>
+          <div id="brrrr-out" hidden>
+            <h3>After the refinance</h3>
+            <dl class="lines" id="brrrr-lines"></dl>
+          </div>
+          <div>
+            <h3>Where each month's rent goes</h3>
+            <div class="chart" id="rent-bar"></div>
+          </div>
+          <hr class="divider">
+          <div class="ask">
+            <p>Got a specific property? I'll pull the rent comps and real tax bill.</p>
+            <button class="btn btn-green btn-sm" type="button" data-book="Investing" data-note-from="dealNote">Run it with Charlie</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Ten years out</h3>
+        <p class="sub" id="proj-sub">Equity from appreciation and loan paydown, and the cash flow you'd have collected along the way.</p>
+        <div class="legend"><span><i style="background:var(--s3)"></i>Equity</span><span><i style="background:var(--s2)"></i>Total cash flow collected</span></div>
+        <div class="chart" id="proj-chart"></div>
+        <details class="table-toggle"><summary>Show as a table</summary><div class="table-wrap"><table class="data-table" id="proj-table"></table></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap info">
+      <div class="info-card">
+        <h3>The Michigan tax trap</h3>
+        <p>A homeowner pays homestead millage. Once a house becomes a rental, it pays non-homestead millage, about 16 to 18 mills more in Ann Arbor and Ypsi Township, on a taxable value that resets after the sale. On a $200K house that can mean thousands a year more than the listing shows.</p>
+      </div>
+      <div class="info-card">
+        <h3>What the numbers mean</h3>
+        <p><b>Cap rate</b> is net operating income divided by price, before the mortgage. <b>Cash-on-cash</b> is yearly cash flow divided by the cash you put in. <b>DSCR</b> is net operating income divided by the mortgage payment; lenders like 1.25 or better.</p>
+      </div>
+    </div>
+  </section>
+</main>

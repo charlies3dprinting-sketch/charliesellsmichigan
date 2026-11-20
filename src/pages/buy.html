@@ -1,0 +1,133 @@
+<!--{"title":"True Cost to Buy","description":"Cash to close and monthly payment for buying a home in Ypsilanti, Ann Arbor and Washtenaw County, with Michigan taxes, FHA, VA and MSHDA down payment help.","nav":"buy","scripts":["buy.js"],"cta_title":"Ready to see what you qualify for?","cta_text":"I'm a licensed loan originator as well as your agent, so one call covers the house and the mortgage. No credit pull needed to talk.","cta_topic":"Buying"}-->
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>What will it really cost to buy?</h1>
+      <p class="lede">Down payment, closing costs, taxes, insurance and mortgage insurance, all in one place. The defaults are a typical Ypsi-area starter home. Change anything.</p>
+    </div>
+    {{skyline}}
+  </section>
+
+  <section class="section">
+    <div class="wrap calc">
+      <form class="worksheet" id="buy-form" novalidate>
+        <fieldset>
+          <legend>The home</legend>
+          <div class="fields">
+            <div class="field"><label for="price">Home price</label><div class="input"><span>$</span><input id="price" type="number" inputmode="numeric" min="0" step="1000" value="300000"></div></div>
+            <div class="field"><label for="insYr">Homeowners insurance, per year</label><div class="input"><span>$</span><input id="insYr" type="number" inputmode="numeric" min="0" step="50" value="1500"></div></div>
+          </div>
+          <div class="field">
+            <span class="lbl">Property taxes</span>
+            <div class="chips" id="tax-chips">
+              <label><input type="radio" name="taxp" value="ypt" checked><span>Ypsilanti Twp ~2.4%</span></label>
+              <label><input type="radio" name="taxp" value="a2"><span>Ann Arbor city ~2.6%</span></label>
+              <label><input type="radio" name="taxp" value="custom"><span>Custom</span></label>
+            </div>
+            <div class="fields">
+              <div class="field"><label for="taxPct">Annual tax, % of price</label><div class="input"><input id="taxPct" type="number" inputmode="decimal" min="0" step="0.1" value="2.4"><span>%</span></div></div>
+              <div class="field"><label for="hoa">HOA dues, per month</label><div class="input"><span>$</span><input id="hoa" type="number" inputmode="numeric" min="0" step="10" value="0"></div></div>
+            </div>
+            <p class="hint">Michigan taxes "uncap" the year after you buy, so the seller's tax bill is not what you'll pay. These estimates use 2025–2024 homestead millage on about half the purchase price.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>The loan</legend>
+          <div class="field">
+            <span class="lbl">Loan type</span>
+            <div class="chips">
+              <label><input type="radio" name="loanType" value="conv" checked><span>Conventional</span></label>
+              <label><input type="radio" name="loanType" value="fha"><span>FHA</span></label>
+              <label><input type="radio" name="loanType" value="va"><span>VA</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="downPct">Down payment <b class="num" id="down-out" style="float:right"></b></label>
+            <input id="downRange" type="range" min="0" max="30" step="0.5" value="5" aria-label="Down payment percent">
+            <div class="fields">
+              <div class="field"><div class="input"><input id="downPct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"><span>%</span></div></div>
+              <div class="field"><label class="visually-hidden" for="rate">Interest rate</label><div class="input"><span>Rate</span><input id="rate" type="number" inputmode="decimal" min="0" step="0.125" value="7.28"><span>%</span></div></div>
+            </div>
+            <p class="hint" id="rate-hint"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Help with closing</legend>
+          <div class="field"><label for="concessions">Seller credit toward your closing costs</label><div class="input"><span>$</span><input id="concessions" type="number" inputmode="numeric" min="0" step="500" value="0"></div></div>
+          <label class="toggle" for="dpa">
+            <input type="checkbox" id="dpa">
+            <div><b>Use MSHDA's MI 10K DPA</b><span>Up to $10,000 at 0% with no monthly payment, repaid when you sell or refinance. Paired with an MSHDA MI Home Loan, with income limits and a homebuyer class. <a data-link="mshda" href="https://www.michigan.gov/mshda/homeownership/mi-10k-dpa-loan" target="_blank" rel="noopener">Program details</a></span></div>
+          </label>
+        </fieldset>
+
+        <details class="more">
+          <summary>Fine-tune closing costs</summary>
+          <div class="fields">
+            <div class="field"><label for="lenderFees">Lender fees</label><div class="input"><span>$</span><input id="lenderFees" type="number" inputmode="numeric" min="0" step="50" value="1800"></div></div>
+            <div class="field"><label for="appraisal">Appraisal</label><div class="input"><span>$</span><input id="appraisal" type="number" inputmode="numeric" min="0" step="25" value="600"></div></div>
+            <div class="field"><label for="titleClosing">Title &amp; settlement, buyer side</label><div class="input"><span>$</span><input id="titleClosing" type="number" inputmode="numeric" min="0" step="25" value="950"></div></div>
+            <div class="field"><label for="recording">County recording</label><div class="input"><span>$</span><input id="recording" type="number" inputmode="numeric" min="0" step="5" value="60"></div></div>
+            <div class="field"><label for="inspection">Home inspection (paid before closing)</label><div class="input"><span>$</span><input id="inspection" type="number" inputmode="numeric" min="0" step="25" value="500"></div></div>
+          </div>
+        </details>
+      </form>
+
+      <aside class="readout" aria-live="polite">
+        <div class="pair">
+          <div class="big"><span>Cash to close</span><b id="o-cash">$0</b><small id="o-cash-sub"></small></div>
+          <div class="big"><span>Monthly payment</span><b id="o-monthly">$0</b><small>principal, interest, taxes, insurance</small></div>
+        </div>
+        <div id="notes"></div>
+        <div>
+          <h3>Where the monthly payment goes</h3>
+          <div class="chart" id="monthly-bar"></div>
+        </div>
+        <div>
+          <h3>Cash you'll bring to closing</h3>
+          <dl class="lines" id="cash-lines"></dl>
+        </div>
+        <hr class="divider">
+        <div class="ask">
+          <p id="o-income"></p>
+          <button class="btn btn-green btn-sm" type="button" data-book="Buying" data-note-from="buyNote">Walk through this with Charlie</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>First home? Here's the order of things</h2>
+        <p>Eight steps from first call to keys. Knowing what comes next takes most of the stress out of it.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Budget call</b><span>We look at your monthly comfort zone and cash, not just the max a lender will approve.</span></li>
+        <li><b>Pre-approval</b><span>I can run it myself as your loan originator, or work with any lender you choose.</span></li>
+        <li><b>Buyer agreement &amp; tours</b><span>A short written agreement, then we tour. I'll point out the expensive problems on the way through.</span></li>
+        <li><b>Offer</b><span>Price, earnest money, inspection window, seller credits. I'll show you the comps behind the number.</span></li>
+        <li><b>Inspection</b><span>The window is set in your offer, often 7 to 10 days. We negotiate repairs or a credit from the report.</span></li>
+        <li><b>Appraisal &amp; underwriting</b><span>The lender verifies the value and your file. Don't open new credit cards here.</span></li>
+        <li><b>Final walkthrough</b><span>One last look a day or two before closing to make sure everything is as agreed.</span></li>
+        <li><b>Closing</b><span>Sign at the title company, send your funds by wire or cashier's check, and get your keys.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap info">
+      <div class="info-card">
+        <h3>Down payment help in Michigan</h3>
+        <p>MSHDA's MI 10K DPA gives up to $10,000 toward your down payment and closing costs at 0% interest, with nothing due until you sell, refinance or pay off the loan. It pairs with an MSHDA MI Home Loan and has income and purchase price limits.</p>
+        <p><a data-link="mshda" href="https://www.michigan.gov/mshda/homeownership/mi-10k-dpa-loan" target="_blank" rel="noopener">MSHDA program page</a></p>
+      </div>
+      <div class="info-card">
+        <h3>Why your taxes will change</h3>
+        <p>In Michigan, taxable value is capped while someone owns a home, then resets toward half of market value after a sale. A seller who bought years ago may pay far less than you will. I'll pull the real millage for any house you're serious about.</p>
+        <p><a data-link="taxMap" href="https://householdrealestate.com/a/charliecook/property-tax-and-school-district-map/" target="_blank" rel="noopener">Tax &amp; school district map</a></p>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,154 @@
+<!--{"title":"Home Value & Net Sheet","description":"Get a real home value from Charlie Cook, plus a Michigan seller net sheet with transfer tax, title and payoff, for Ypsilanti, Ann Arbor and Washtenaw County.","nav":"sell","scripts":["sell.js"],"cta_title":"Thinking about selling next year?","cta_text":"The best time to talk is before you fix anything. I'll tell you which updates pay for themselves here and which don't.","cta_topic":"Selling"}-->
+<main id="main">
+  <section class="page-hero sell-hero">
+    <div class="wrap">
+      <div>
+        <h1>What's your home worth?</h1>
+        <p class="lede">A real value range from someone who sells homes here, built from recent sales near you. Not a Zestimate.</p>
+        <ul class="points">
+          <li>Comparable sales from the MLS, adjusted for your updates</li>
+          <li>What buyers in your price range are paying right now</li>
+          <li>Your estimated take-home after Michigan closing costs</li>
+          <li>No obligation to list, ever</li>
+        </ul>
+        <p class="small" style="color:var(--on-deep-2);margin-top:22px">Want a quick automated number first? <a data-link="avm" href="https://householdrealestate.com/a/charliecook/avm/" target="_blank" rel="noopener" style="color:var(--green)">Try the instant estimate</a>.</p>
+      </div>
+
+      <form class="wizard" id="wiz" novalidate>
+        <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="wstep" data-step="1">
+          <h2>Where's the home?</h2>
+          <p class="step-q">Step 1 of 5</p>
+          <div style="display:grid;gap:12px">
+            <div class="field"><label for="w-street">Street address</label><div class="input"><input id="w-street" autocomplete="street-address" placeholder="123 Main St"></div></div>
+            <div class="grid2">
+              <div class="field"><label for="w-city">City or township</label><div class="input"><select id="w-city">
+                <option>Ypsilanti</option><option>Ypsilanti Twp</option><option>Ann Arbor</option><option>Pittsfield Twp</option><option>Superior Twp</option>
+                <option>Saline</option><option>Dexter</option><option>Belleville / Van Buren Twp</option><option>Somewhere else in SE Michigan</option>
+              </select></div></div>
+              <div class="field"><label for="w-zip">ZIP</label><div class="input"><input id="w-zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="48197"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wstep" data-step="2" hidden>
+          <h2>Tell me about it</h2>
+          <p class="step-q">Step 2 of 5. Close enough is fine.</p>
+          <div class="field" style="margin-bottom:12px"><span class="lbl">Type</span>
+            <div class="chips">
+              <label><input type="radio" name="w-type" value="House" checked><span>House</span></label>
+              <label><input type="radio" name="w-type" value="Condo"><span>Condo</span></label>
+              <label><input type="radio" name="w-type" value="Duplex or multi"><span>Duplex or multi</span></label>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="w-beds">Bedrooms</label><div class="input"><input id="w-beds" type="number" min="0" value="3"></div></div>
+            <div class="field"><label for="w-baths">Bathrooms</label><div class="input"><input id="w-baths" type="number" min="0" step="0.5" value="1.5"></div></div>
+            <div class="field"><label for="w-sqft">Square feet (above ground)</label><div class="input"><input id="w-sqft" type="number" min="0" step="50" placeholder="1,400"></div></div>
+            <div class="field"><label for="w-year">Year built (optional)</label><div class="input"><input id="w-year" type="number" min="1800" max="2026" placeholder="1965"></div></div>
+          </div>
+        </div>
+
+        <div class="wstep" data-step="3" hidden>
+          <h2>What shape is it in?</h2>
+          <p class="step-q">Step 3 of 5</p>
+          <div class="choice">
+            <label><input type="radio" name="w-cond" value="Move-in ready" checked><span>Move-in ready<small>Updated kitchen or baths, nothing urgent</small></span></label>
+            <label><input type="radio" name="w-cond" value="Some updates needed"><span>Some updates needed<small>Dated but solid, a few projects</small></span></label>
+            <label><input type="radio" name="w-cond" value="Needs work"><span>Needs real work<small>Roof, mechanicals, or a full refresh</small></span></label>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="w-updates">Recent updates (optional)</label><div class="input"><input id="w-updates" placeholder="New roof 2022, furnace 2024"></div></div>
+        </div>
+
+        <div class="wstep" data-step="4" hidden>
+          <h2>When might you sell?</h2>
+          <p class="step-q">Step 4 of 5</p>
+          <div class="choice">
+            <label><input type="radio" name="w-time" value="Within 3 months" checked><span>Within 3 months</span></label>
+            <label><input type="radio" name="w-time" value="3 to 6 months"><span>3 to 6 months</span></label>
+            <label><input type="radio" name="w-time" value="6 to 12 months"><span>6 to 12 months</span></label>
+            <label><input type="radio" name="w-time" value="Just curious"><span>Just curious</span></label>
+          </div>
+        </div>
+
+        <div class="wstep" data-step="5" hidden>
+          <h2>Where should I send it?</h2>
+          <p class="step-q">Step 5 of 5. Your info goes to Charlie only.</p>
+          <div style="display:grid;gap:12px">
+            <div class="field"><label for="w-name">Name</label><div class="input"><input id="w-name" autocomplete="name"></div></div>
+            <div class="grid2">
+              <div class="field"><label for="w-phone">Phone</label><div class="input"><input id="w-phone" type="tel" autocomplete="tel"></div></div>
+              <div class="field"><label for="w-email">Email</label><div class="input"><input id="w-email" type="email" autocomplete="email"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="done" id="w-done" hidden>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="3"/><path d="m14 25 7 7 13-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h2>Got it</h2>
+          <p>Charlie will text or email you a value range for <b id="w-addr"></b> based on recent nearby sales.</p>
+          <p class="note" id="w-preview" hidden>Preview mode: on the live site this goes straight to Charlie's inbox.</p>
+          <p>Meanwhile, scroll down to estimate what you'd walk away with.</p>
+        </div>
+
+        <p class="err" id="w-err" role="alert" style="color:var(--critical);font-weight:600;font-size:.9rem;margin-top:10px"></p>
+        <div class="nav-row" id="w-nav">
+          <button class="btn btn-line" type="button" id="w-back" hidden>Back</button>
+          <button class="btn btn-ink" type="submit" id="w-next" style="margin-left:auto">Next</button>
+        </div>
+      </form>
+    </div>
+    {{skyline}}
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Seller net sheet</h2>
+        <p>What you'd take home after the payoff, commissions and Michigan closing costs. The defaults are an example; type in your own numbers.</p>
+      </div>
+      <div class="calc">
+        <form class="worksheet" id="net-form" novalidate>
+          <fieldset>
+            <legend>The sale</legend>
+            <div class="fields">
+              <div class="field"><label for="n-price">Sale price</label><div class="input"><span>$</span><input id="n-price" type="number" inputmode="numeric" min="0" step="1000" value="350000"></div></div>
+              <div class="field"><label for="n-payoff">Mortgage payoff</label><div class="input"><span>$</span><input id="n-payoff" type="number" inputmode="numeric" min="0" step="1000" value="180000"></div><span class="hint">Your remaining balance, plus any home equity line.</span></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Commissions</legend>
+            <div class="fields">
+              <div class="field"><label for="n-list">Listing side</label><div class="input"><input id="n-list" type="number" inputmode="decimal" min="0" step="0.25" value="2.5"><span>%</span></div></div>
+              <div class="field"><label for="n-buyer">Buyer's agent, if you offer it</label><div class="input"><input id="n-buyer" type="number" inputmode="decimal" min="0" step="0.25" value="2.5"><span>%</span></div></div>
+            </div>
+            <p class="hint">Commissions are negotiable and not set by law. Enter what you've agreed to or are considering.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Closing costs</legend>
+            <div class="fields">
+              <div class="field"><label for="n-title">Owner's title policy</label><div class="input"><span>$</span><input id="n-title" type="number" inputmode="numeric" min="0" step="10" value="1630"></div><span class="hint" id="n-title-hint">Estimated from price until you change it.</span></div>
+              <div class="field"><label for="n-closing">Settlement fee</label><div class="input"><span>$</span><input id="n-closing" type="number" inputmode="numeric" min="0" step="25" value="500"></div></div>
+              <div class="field"><label for="n-conc">Credits to the buyer</label><div class="input"><span>$</span><input id="n-conc" type="number" inputmode="numeric" min="0" step="500" value="0"></div></div>
+              <div class="field"><label for="n-other">Tax proration, water, repairs</label><div class="input"><span>$</span><input id="n-other" type="number" inputmode="numeric" min="0" step="100" value="1000"></div></div>
+            </div>
+          </fieldset>
+        </form>
+        <aside class="readout" aria-live="polite">
+          <div class="big"><span>Estimated take-home</span><b id="n-net">$0</b><small id="n-net-sub"></small></div>
+          <div>
+            <h3>Where the sale price goes</h3>
+            <div class="chart" id="net-bar"></div>
+          </div>
+          <p class="small" style="color:var(--on-deep-2)" id="n-tt"></p>
+          <hr class="divider">
+          <div class="ask">
+            <p>I'll redo this with real comps and your actual payoff, and tell you whether to fix anything first.</p>
+            <button class="btn btn-green btn-sm" type="button" data-book="Selling" data-note-from="sellNote">Talk it through</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
