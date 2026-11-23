@@ -3,7 +3,7 @@
 
 Left to right: Old West Side houses, downtown Ann Arbor and Main Street, Burton Memorial Tower,
 the Michigan Theater with its vertical sign and marquee, the Huron River trees, the Ypsilanti Water Tower
-(stone shaft, domed cap, the bust and Greek flag out front), the Freight House with a train, Cross Street
+(stone shaft, domed cap, the bust and the American and Greek flags out front), the Freight House with a train, Cross Street
 storefronts and Historic East Side houses. On phones the middle third (Burton Tower to the Freight House) stays in view.
 """
 import random
@@ -181,9 +181,15 @@ a(f'<rect x="828" y="27" width="4" height="7" fill="{SLATE}"/>')
 # bust of Demetrios Ypsilantis and the two flagpoles out front
 a(f'<rect x="826" y="{GROUND-16}" width="8" height="16" fill="#E6F1EF"/><rect x="824" y="{GROUND-17}" width="12" height="3" fill="#E6F1EF"/>')
 a(f'<path d="M824 {GROUND-17}q6 -7 12 0Z" fill="#E6F1EF"/><circle cx="830" cy="{GROUND-23}" r="3.2" fill="#E6F1EF"/>')
-for (px, flag) in ((848, "gr"),):
+for (px, flag) in ((812, "us"), (848, "gr")):
     a(f'<path d="M{px} {GROUND}V186" stroke="#C9DCDD" stroke-width="1.2"/>')
     fx, fy = px + 0.6, 187
+    if flag == "us":
+        # the American flag stays red, white and blue
+        for s in range(7):
+            a(f'<rect x="{fx}" y="{fy + s*1.3:.1f}" width="14" height="1.3" fill="{"#B8333B" if s % 2 == 0 else "#F5F9F8"}"/>')
+        a(f'<rect x="{fx}" y="{fy}" width="6" height="5.2" fill="#24407A"/>')
+        continue
     for s in range(9):
         a(f'<rect x="{fx}" y="{fy + s*1.0:.1f}" width="14" height="1" fill="{"#2D6DB5" if s % 2 == 0 else "#F5F9F8"}"/>')
     a(f'<rect x="{fx}" y="{fy}" width="5" height="5" fill="#2D6DB5"/><path d="M{fx+2.5} {fy}V{fy+5}M{fx} {fy+2.5}H{fx+5}" stroke="#F5F9F8" stroke-width="1"/>')
