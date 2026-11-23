@@ -29,12 +29,14 @@ window.SITE = {
   /* Freddie Mac PMMS, week of Nov 19, 2026 */
   rate: { thirty: 7.28, fifteen: 6.66, asOf: "Nov 19, 2026" },
 
-  /* Property tax as % of purchase price per year, estimated from homestead millage x ~50% taxable value.
+  /* Property tax after it resets, as % of purchase price per year: homestead millage x taxable value of about 47% of price.
      Ann Arbor city 2025 PRE 52.67 mills; Ypsilanti Twp 2024 PRE 47.8-50.5 mills; non-PRE about 16-18 mills higher. */
   taxPresets: [
-    { id: "a2", label: "Ann Arbor city", pct: 2.6, rentalPct: 3.4 },
-    { id: "ypt", label: "Ypsilanti Twp", pct: 2.4, rentalPct: 3.3 }
+    { id: "a2", label: "Ann Arbor city", pct: 2.5 },
+    { id: "ypt", label: "Ypsilanti Twp", pct: 2.2 }
   ],
+  /* What a typical current bill looks like before it resets: Washtenaw County average effective rate (SmartAsset, 2026). */
+  typicalTaxPct: 1.47,
 
   /* Median sale prices. Map positions are projected from real lat/long. */
   areas: [

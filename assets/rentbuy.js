@@ -14,8 +14,9 @@
   function calc() {
     var years = v("r-years");
     $("#r-years-out").textContent = years + (years === 1 ? " year" : " years");
+    $("#r-app-out").textContent = U.pct(v("r-app"));
     var o = { rent: v("r-rent"), rentGrowthPct: v("r-rg"), price: v("r-price"), downPct: v("r-down"), ratePct: v("r-rate"), taxPct: v("r-tax"),
-      insYr: v("r-ins"), maintPct: v("r-maint"), appreciationPct: v("r-app"), investPct: v("r-inv"), years: years, sellPct: v("r-sell"), closingPct: v("r-close") };
+      insYr: v("r-ins"), maintPct: v("r-maint"), firstTaxPct: S.typicalTaxPct, appreciationPct: v("r-app"), investPct: v("r-inv"), years: years, sellPct: v("r-sell"), closingPct: v("r-close") };
     var r = last = Calc.rentVsBuy(o);
     var diff = r.at.buy - r.at.rent, buyWins = diff >= 0;
     $("#rv-stamp").className = "stamp info";

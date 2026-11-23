@@ -15,19 +15,27 @@
           <fieldset>
             <legend>Renting</legend>
             <div class="fields">
-              <div class="field"><label for="r-rent">Monthly rent</label><div class="input"><span>$</span><input id="r-rent" type="number" inputmode="numeric" min="0" step="25" value="2100"></div></div>
-              <div class="field"><label for="r-rg">Rent increase per year</label><div class="input"><input id="r-rg" type="number" inputmode="decimal" step="0.5" value="3.5"><span>%</span></div></div>
+              <div class="field"><label for="r-rent">Monthly rent</label><div class="input"><span>$</span><input id="r-rent" type="number" inputmode="numeric" min="0" step="25" value="2200"></div></div>
+              <div class="field"><label for="r-rg">Rent increase per year</label><div class="input"><input id="r-rg" type="number" inputmode="decimal" step="0.5" value="4.5"><span>%</span></div><span class="hint">How much rent goes up each year, compounding.</span></div>
             </div>
           </fieldset>
           <fieldset>
             <legend>Buying</legend>
             <div class="fields">
               <div class="field"><label for="r-price">Home price</label><div class="input"><span>$</span><input id="r-price" type="number" inputmode="numeric" min="0" step="1000" value="280000"></div></div>
-              <div class="field"><label for="r-down">Down payment</label><div class="input"><input id="r-down" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"><span>%</span></div></div>
+              <div class="field"><label for="r-down">Down payment</label><div class="input"><input id="r-down" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"><span>%</span></div></div>
               <div class="field"><label for="r-rate">Interest rate</label><div class="input"><input id="r-rate" type="number" inputmode="decimal" min="0" step="0.125" value="7.28"><span>%</span></div></div>
-              <div class="field"><label for="r-tax">Property tax, % of price</label><div class="input"><input id="r-tax" type="number" inputmode="decimal" min="0" step="0.1" value="2.4"><span>%</span></div></div>
+              <div class="field"><label for="r-tax">Property tax after reset, % of price</label><div class="input"><input id="r-tax" type="number" inputmode="decimal" min="0" step="0.1" value="2.2"><span>%</span></div><span class="hint">Year one stays near today's typical 1.5% bill.</span></div>
               <div class="field"><label for="r-ins">Insurance per year</label><div class="input"><span>$</span><input id="r-ins" type="number" inputmode="numeric" min="0" step="50" value="1400"></div></div>
-              <div class="field"><label for="r-maint">Upkeep, % of value per year</label><div class="input"><input id="r-maint" type="number" inputmode="decimal" min="0" step="0.25" value="1"><span>%</span></div></div>
+              <div class="field"><label for="r-maint">Upkeep, % of value per year</label><div class="input"><input id="r-maint" type="number" inputmode="decimal" min="0" step="0.25" value="0.75"><span>%</span></div></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Appreciation</legend>
+            <div class="field">
+              <label for="r-app">Home value growth per year <b class="num" id="r-app-out" style="float:right"></b></label>
+              <input id="r-app" type="range" min="0" max="8" step="0.5" value="4.5">
+              <span class="hint">Over the past year, Washtenaw ZIP codes ranged from about −3% to +10%. Over 15 years, small changes here add up.</span>
             </div>
           </fieldset>
           <fieldset>
@@ -38,12 +46,11 @@
             </div>
           </fieldset>
           <details class="more">
-            <summary>Market assumptions</summary>
+            <summary>Investment and transaction costs</summary>
             <div class="fields">
-              <div class="field"><label for="r-app">Home appreciation per year</label><div class="input"><input id="r-app" type="number" inputmode="decimal" step="0.5" value="3.5"><span>%</span></div></div>
-              <div class="field"><label for="r-inv">Investment return per year</label><div class="input"><input id="r-inv" type="number" inputmode="decimal" step="0.5" value="6"><span>%</span></div><span class="hint">What your down payment would earn if you invested it instead.</span></div>
-              <div class="field"><label for="r-close">Buying closing costs</label><div class="input"><input id="r-close" type="number" inputmode="decimal" step="0.5" value="3"><span>% of price</span></div></div>
-              <div class="field"><label for="r-sell">Selling costs</label><div class="input"><input id="r-sell" type="number" inputmode="decimal" step="0.5" value="7"><span>% of value</span></div><span class="hint">Commissions, Michigan transfer tax and title.</span></div>
+              <div class="field"><label for="r-inv">Investment return per year</label><div class="input"><input id="r-inv" type="number" inputmode="decimal" step="0.5" value="5"><span>%</span></div><span class="hint">What your down payment would earn if you invested it instead.</span></div>
+              <div class="field"><label for="r-close">Buying closing costs</label><div class="input"><input id="r-close" type="number" inputmode="decimal" step="0.5" value="2"><span>% of price</span></div></div>
+              <div class="field"><label for="r-sell">Selling costs</label><div class="input"><input id="r-sell" type="number" inputmode="decimal" step="0.5" value="6.5"><span>% of value</span></div><span class="hint">5% commission plus Michigan transfer tax and Liberty Title's seller costs.</span></div>
             </div>
           </details>
         </form>

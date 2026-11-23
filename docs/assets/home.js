@@ -9,8 +9,8 @@
   function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; }
 
   function payment(price) {
-    return Calc.buyCost({ price: price, loanType: "conv", downPct: 5, ratePct: S.rate.thirty, taxPct: 2.5, insYr: 1400, hoaMo: 0,
-      concessions: 0, dpa: false, lenderFees: 1800, appraisal: 600, titleClosing: 950, recording: 60, inspection: 500 });
+    return Calc.buyCost({ price: price, loanType: "conv", downPct: 3, ratePct: S.rate.thirty, firstYearTax: price * S.typicalTaxPct / 100, taxPct: 2.2,
+      insYr: 1400, hoaMo: 0, concessions: 0, dpa: false, lenderFees: 1800, appraisal: 600, titleClosing: 950, recording: 60, inspection: 500 });
   }
 
   areas.forEach(function (a) {
@@ -56,10 +56,10 @@
       '<p class="vibe">' + U.esc(a.vibe) + "</p>" +
       '<div class="area-figs">' +
       "<div><b>" + U.money(a.median) + "</b><span>median sale price" + (yoy ? ", " + yoy : "") + "</span></div>" +
-      "<div><b>" + U.money(p.cashToClose) + "</b><span>cash to close, 5% down</span></div>" +
-      "<div><b>" + U.money(p.monthly) + "</b><span>per month, all-in</span></div>" +
+      "<div><b>" + U.money(p.cashToClose) + "</b><span>cash to close, 3% down</span></div>" +
+      "<div><b>" + U.money(p.monthly) + "</b><span>per month, all-in, first year</span></div>" +
       "</div>" +
-      '<p class="src">' + U.esc(a.period) + ", " + U.esc(a.source) + ". Payment uses a " + S.rate.thirty + "% rate (Freddie Mac, " + S.rate.asOf + ") with estimated taxes, insurance and PMI.</p>" +
+      '<p class="src">' + U.esc(a.period) + ", " + U.esc(a.source) + ". Payment uses a " + S.rate.thirty + "% rate (Freddie Mac, " + S.rate.asOf + ") with a typical first-year tax bill, insurance and PMI.</p>" +
       '<button class="btn btn-green btn-sm" type="button" id="ask-area">Ask Charlie about ' + U.esc(a.name) + "</button>";
     $("#ask-area").addEventListener("click", function () {
       window.openBooking({ topic: "Buying", note: "I'm curious about " + a.name + " (budget around " + U.money(budget) + ")." });
@@ -69,14 +69,15 @@
   render();
 
   /* Path figures, computed from the same math as the calculators */
-  var buy = Calc.buyCost({ price: 300000, loanType: "conv", downPct: 5, ratePct: S.rate.thirty, taxPct: 2.4, insYr: 1500, hoaMo: 0, concessions: 0, dpa: false, lenderFees: 1800, appraisal: 600, titleClosing: 950, recording: 60, inspection: 500 });
+  var buy = Calc.buyCost({ price: 300000, loanType: "conv", downPct: 3, ratePct: S.rate.thirty, firstYearTax: 4400, taxPct: 2.2, insYr: 1500, hoaMo: 0, concessions: 0, dpa: false, lenderFees: 1800, appraisal: 600, titleClosing: 950, recording: 60, inspection: 500 });
   $("#fig-buy").textContent = U.money(buy.cashToClose);
-  $("#fig-sell").textContent = U.money(Calc.transferTax(350000));
-  var d = Calc.deal({ mode: "hold", price: 160000, closingCosts: 4000, rehab: 8000, downPct: 25, ratePct: 7.6, termYrs: 30, rentMo: 1750, otherMo: 0,
-    vacancyPct: 5, repairsPct: 5, capexPct: 5, mgmtPct: 0, taxesYr: 4800, insYr: 1200, hoaMo: 0, utilitiesMo: 0, appreciationPct: 3, rentGrowthPct: 3, expenseGrowthPct: 3 });
-  $("#fig-invest").textContent = U.pct(d.coc);
-  var rv = Calc.rentVsBuy({ rent: 2100, rentGrowthPct: 3.5, price: 280000, downPct: 5, ratePct: S.rate.thirty, taxPct: 2.4, insYr: 1400, maintPct: 1,
-    appreciationPct: 3.5, investPct: 6, years: 10, sellPct: 7, closingPct: 3 });
+  var sell = Calc.sellerNet({ price: 350000, payoff: 0, listPct: 2.5, buyerPct: 2.5 });
+  $("#fig-sell").textContent = U.money(sell.netBeforePayoff);
+  var d = Calc.deal({ mode: "hold", price: 160000, closingCosts: 3500, rehab: 5000, downPct: 25, ratePct: 7.5, termYrs: 30, rentMo: 1800, otherMo: 0,
+    vacancyPct: 5, repairsPct: 5, capexPct: 5, mgmtPct: 0, taxesYr: 4500, insYr: 1100, hoaMo: 0, utilitiesMo: 0, appreciationPct: 3, rentGrowthPct: 3, expenseGrowthPct: 3 });
+  $("#fig-invest").textContent = U.pct(d.totalReturn);
+  var rv = Calc.rentVsBuy({ rent: 2200, rentGrowthPct: 4.5, price: 280000, downPct: 3, ratePct: S.rate.thirty, firstTaxPct: S.typicalTaxPct, taxPct: 2.2, insYr: 1400,
+    maintPct: 0.75, appreciationPct: 4.5, investPct: 5, years: 10, sellPct: 6.5, closingPct: 2 });
   $("#fig-rent").textContent = rv.breakEven ? "Year " + rv.breakEven : "15+ yrs";
 
   /* Quick home value: hand the address to the full form on the Sell page */

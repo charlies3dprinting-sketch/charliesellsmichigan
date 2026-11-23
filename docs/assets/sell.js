@@ -72,19 +72,25 @@
   function calc() {
     var price = U.num($("#n-price"));
     if (titleAuto) titleEl.value = Calc.ownerTitleEstimate(price);
+    var payoff = U.num($("#n-payoff"));
     var r = last = Calc.sellerNet({
-      price: price, payoff: U.num($("#n-payoff")), listPct: U.num($("#n-list")), buyerPct: U.num($("#n-buyer")),
-      title: U.num(titleEl), closingFee: U.num($("#n-closing")), concessions: U.num($("#n-conc")), other: U.num($("#n-other"))
+      price: price, payoff: payoff, listPct: U.num($("#n-list")), buyerPct: U.num($("#n-buyer")),
+      title: U.num(titleEl), taxesDue: U.num($("#n-taxes")), concessions: U.num($("#n-conc")), other: U.num($("#n-other"))
     });
+    $("#n-fees").value = Math.round(r.fees).toLocaleString("en-US");
+    $("#n-fees-hint").textContent = Calc.SELLER_FEES.map(function (fe) { return "$" + fe.value + " " + fe.label.toLowerCase(); }).join(", ") +
+      (payoff > 0 ? ", $" + Calc.PAYOFF_PROCESSING + " payoff processing" : "") + ".";
     $("#n-net").textContent = U.money(r.net);
-    $("#n-net-sub").textContent = r.price > 0 ? U.pct(r.net / r.price * 100, 0) + " of the sale price" : "";
+    $("#n-net-sub").textContent = r.price > 0
+      ? "after " + U.money(r.sellingCosts) + " in commissions and closing costs (" + U.pct(r.sellingCosts / r.price * 100, 1) + " of the price)"
+      : "";
     var colors = { payoff: "--s1", commission: "--s2", transfer: "--s3", title: "--s4", other: "--s5" };
     var segs = [];
     r.items.forEach(function (i) { segs.push({ label: i.label, value: i.value, color: colors[i.key] }); });
     segs.push({ label: "Your take-home", value: Math.max(0, r.net), color: "--green", always: true });
     Charts.stackedBar($("#net-bar"), segs, { label: "Sale price breakdown" });
-    $("#n-tt").textContent = "Michigan transfer tax is $3.75 (state) plus $0.55 (county) per $500 of price: " + U.money(r.transferTax) +
-      " here. Some sellers whose home lost value qualify for a state exemption. Ask me.";
+    $("#n-tt").textContent = "Transfer tax here: " + U.money(r.transfer.state) + " state plus " + U.money(r.transfer.county) +
+      " county revenue stamps. Some sellers whose home lost value qualify for a state exemption. Ask me.";
   }
   window.sellNote = function () {
     if (!last) return "";

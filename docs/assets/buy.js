@@ -3,7 +3,7 @@
   "use strict";
   var S = window.SITE, $ = U.$, $$ = U.$$;
   var form = $("#buy-form");
-  var ids = ["price", "insYr", "taxPct", "hoa", "downPct", "rate", "concessions", "lenderFees", "appraisal", "titleClosing", "recording", "inspection"];
+  var ids = ["price", "insYr", "taxNow", "taxPct", "hoa", "downPct", "rate", "concessions", "lenderFees", "appraisal", "titleClosing", "recording", "inspection"];
   var f = {}; ids.forEach(function (id) { f[id] = $("#" + id); });
   var range = $("#downRange");
   f.rate.value = S.rate.thirty;
@@ -17,6 +17,8 @@
     });
   });
   f.taxPct.addEventListener("input", function () { $('input[name="taxp"][value="custom"]').checked = true; });
+  var taxNowAuto = true;
+  f.taxNow.addEventListener("input", function () { taxNowAuto = false; $("#taxNow-hint").textContent = "Your number. Check the listing or the township's tax records."; });
   range.addEventListener("input", function () { f.downPct.value = range.value; calc(); });
   f.downPct.addEventListener("input", function () { range.value = f.downPct.value; });
   $$('input[name="loanType"]').forEach(function (r) {
@@ -31,9 +33,10 @@
 
   var last = null;
   function calc() {
+    if (taxNowAuto) f.taxNow.value = Math.round(U.num(f.price) * S.typicalTaxPct / 100 / 100) * 100;
     var o = {
       price: U.num(f.price), loanType: U.radio("loanType"), downPct: U.num(f.downPct), ratePct: U.num(f.rate),
-      taxPct: U.num(f.taxPct), insYr: U.num(f.insYr), hoaMo: U.num(f.hoa), concessions: U.num(f.concessions), dpa: $("#dpa").checked,
+      firstYearTax: U.num(f.taxNow), taxPct: U.num(f.taxPct), insYr: U.num(f.insYr), hoaMo: U.num(f.hoa), concessions: U.num(f.concessions), dpa: $("#dpa").checked,
       lenderFees: U.num(f.lenderFees), appraisal: U.num(f.appraisal), titleClosing: U.num(f.titleClosing), recording: U.num(f.recording), inspection: U.num(f.inspection)
     };
     var r = last = Calc.buyCost(o);
@@ -41,6 +44,9 @@
     $("#o-cash").textContent = U.money(r.cashToClose);
     $("#o-cash-sub").textContent = "plus about " + U.money(r.inspection) + " for the inspection beforehand";
     $("#o-monthly").textContent = U.money(r.monthly);
+    $("#o-monthly-sub").textContent = r.monthlyReset > r.monthly + 5
+      ? "first year; about " + U.money(r.monthlyReset) + " once taxes reset"
+      : "principal, interest, taxes, insurance";
 
     var notes = [];
     if (r.downClamped) notes.push((r.loanType === "fha" ? "FHA" : "Conventional") + " loans need at least " + Calc.MIN_DOWN[r.loanType] + "% down, so I used that.");
@@ -70,7 +76,7 @@
   window.buyNote = function () {
     if (!last) return "";
     return "From the true-cost calculator: " + U.money(last.price) + " home, " + last.downPct + "% down (" + last.loanType.toUpperCase() + "), about " +
-      U.money(last.cashToClose) + " to close and " + U.money(last.monthly) + "/mo.";
+      U.money(last.cashToClose) + " to close and " + U.money(last.monthly) + "/mo the first year.";
   };
   calc();
 })();

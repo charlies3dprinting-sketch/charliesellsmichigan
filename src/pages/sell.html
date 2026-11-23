@@ -106,7 +106,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Seller net sheet</h2>
-        <p>What you'd take home after the payoff, commissions and Michigan closing costs. The defaults are an example; type in your own numbers.</p>
+        <p>What you'd walk away with after your payoff, agent commissions and closing costs. Title and closing fees follow Liberty Title's seller net sheet. The defaults are an example; type in your own numbers.</p>
       </div>
       <div class="calc">
         <form class="worksheet" id="net-form" novalidate>
@@ -126,12 +126,19 @@
             <p class="hint">Commissions are negotiable and not set by law. Enter what you've agreed to or are considering.</p>
           </fieldset>
           <fieldset>
-            <legend>Closing costs</legend>
+            <legend>Title &amp; closing</legend>
             <div class="fields">
-              <div class="field"><label for="n-title">Owner's title policy</label><div class="input"><span>$</span><input id="n-title" type="number" inputmode="numeric" min="0" step="10" value="1630"></div><span class="hint" id="n-title-hint">Estimated from price until you change it.</span></div>
-              <div class="field"><label for="n-closing">Settlement fee</label><div class="input"><span>$</span><input id="n-closing" type="number" inputmode="numeric" min="0" step="25" value="500"></div></div>
-              <div class="field"><label for="n-conc">Credits to the buyer</label><div class="input"><span>$</span><input id="n-conc" type="number" inputmode="numeric" min="0" step="500" value="0"></div></div>
-              <div class="field"><label for="n-other">Tax proration, water, repairs</label><div class="input"><span>$</span><input id="n-other" type="number" inputmode="numeric" min="0" step="100" value="1000"></div></div>
+              <div class="field"><label for="n-title">Owner's title policy</label><div class="input"><span>$</span><input id="n-title" type="number" inputmode="numeric" min="0" step="10" value="1955"></div><span class="hint" id="n-title-hint">Liberty Title's standard rate for this price.</span></div>
+              <div class="field"><span class="lbl">Title company fees</span><div class="input"><span>$</span><input id="n-fees" type="text" readonly tabindex="-1" value="305"></div><span class="hint" id="n-fees-hint"></span></div>
+            </div>
+            <p class="hint">Michigan sellers pay the owner's title policy, state transfer tax ($3.75 per $500) and county revenue stamps ($0.55 per $500). Both are calculated automatically below.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Other items</legend>
+            <div class="fields">
+              <div class="field"><label for="n-taxes">Property taxes due</label><div class="input"><span>$</span><input id="n-taxes" type="number" inputmode="numeric" min="0" step="100" value="0"></div><span class="hint">Any unpaid bill or proration at closing.</span></div>
+              <div class="field"><label for="n-conc">Credits to the buyer</label><div class="input"><span>$</span><input id="n-conc" type="number" inputmode="numeric" min="0" step="500" value="0"></div><span class="hint">Seller-paid closing costs or repair credits.</span></div>
+              <div class="field"><label for="n-other">Water escrow, home warranty, other</label><div class="input"><span>$</span><input id="n-other" type="number" inputmode="numeric" min="0" step="100" value="0"></div></div>
             </div>
           </fieldset>
         </form>

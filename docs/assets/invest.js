@@ -5,8 +5,8 @@
   var form = $("#deal-form"), mode = "hold", touched = false, last = null;
 
   var EXAMPLES = {
-    hold: { "d-price": 160000, "d-rehab": 8000, "d-closing": 4000, "d-rent": 1750, "d-taxes": 4800 },
-    brrrr: { "d-price": 120000, "d-rehab": 40000, "d-closing": 4000, "d-rent": 1900, "d-taxes": 4000, "d-down": 20 }
+    hold: { "d-price": 160000, "d-rehab": 5000, "d-closing": 3500, "d-rent": 1800, "d-taxes": 4500 },
+    brrrr: { "d-price": 120000, "d-rehab": 40000, "d-closing": 4000, "d-rent": 2000, "d-taxes": 4000, "d-down": 20 }
   };
   function applyExample(m) {
     var ex = EXAMPLES[m];
@@ -47,16 +47,17 @@
     $("#stamp").className = "stamp " + vd.level;
     $("#stamp").innerHTML = ICONS[vd.level] + "<b>" + U.esc(vd.label) + "</b><span>" + U.esc(vd.detail) + "</span>";
 
-    var flow = b ? b.newFlow : r.cashFlow, coc = b ? b.newCoc : r.coc;
+    var flow = b ? b.newFlow : r.cashFlow, coc = b ? b.newCoc : r.coc, tr = b ? b.totalReturn : r.totalReturn;
     $("#o-cf").textContent = U.money(flow);
-    $("#o-cf-sub").textContent = U.money(flow * 12) + " a year" + (b ? " after the refinance" : "");
-    $("#o-coc").textContent = isFinite(coc) ? U.pct(coc) : "∞";
-    $("#o-coc-sub").textContent = b ? (b.cashLeft > 0 ? "on " + U.money(b.cashLeft) + " left in the deal" : "no cash left in the deal") : "on " + U.money(r.cashIn) + " invested";
+    $("#o-cf-sub").textContent = U.money(flow * 12) + " a year" + (b ? " after the refinance" : "") + ", " + (isFinite(coc) ? U.pct(coc) : "∞") + " cash-on-cash";
+    $("#o-tr").textContent = isFinite(tr) ? U.pct(tr) : "∞";
+    $("#o-tr-sub").textContent = (b ? (b.cashLeft > 0 ? "on " + U.money(b.cashLeft) + " left in the deal" : "no cash left in the deal") : "on " + U.money(r.cashIn) + " invested") +
+      ": cash flow, loan paydown and appreciation";
 
     var m = [
-      ["Cap rate", U.pct(r.cap)], ["Debt coverage (DSCR)", (b ? b.newDscr : r.dscr).toFixed(2)],
+      ["Cash-on-cash", isFinite(coc) ? U.pct(coc) : "∞"], ["Cap rate", U.pct(r.cap)], ["Debt coverage (DSCR)", (b ? b.newDscr : r.dscr).toFixed(2)],
       ["Net operating income", U.money(r.noi) + "/mo"], ["Mortgage payment", U.money(b ? b.newPi : r.pi) + "/mo"],
-      ["Cash invested", U.money(r.cashIn)], ["Rent to price", U.pct(r.onePct, 2)]
+      ["Cash invested", U.money(r.cashIn)]
     ];
     $("#metrics").innerHTML = m.map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd></div>"; }).join("");
 
@@ -104,7 +105,7 @@
     if (!last) return "";
     var f = last.brrrr ? last.brrrr.newFlow : last.cashFlow;
     return "From the deal analyzer (" + (mode === "brrrr" ? "BRRRR" : "buy & hold") + "): price " + U.money(v("d-price")) + ", rent " + U.money(v("d-rent")) +
-      "/mo, cash flow " + U.money(f) + "/mo, verdict: " + last.verdict.label + ".";
+      "/mo, cash flow " + U.money(f) + "/mo, first-year total return " + (isFinite(last.brrrr ? last.brrrr.totalReturn : last.totalReturn) ? U.pct(last.brrrr ? last.brrrr.totalReturn : last.totalReturn) : "∞") + ".";
   };
   calc();
 })();
