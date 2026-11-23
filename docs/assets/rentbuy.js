@@ -38,8 +38,8 @@
     Charts.lines($("#rv-chart"), {
       x: r.series.map(function (s) { return "Yr " + s.year; }),
       series: [
-        { name: "Buy", color: "--s3", values: r.series.map(function (s) { return s.buy; }) },
-        { name: "Rent", color: "--s2", values: r.series.map(function (s) { return s.rent; }) }
+        { name: "Buy", color: "--line-1", values: r.series.map(function (s) { return s.buy; }) },
+        { name: "Rent", color: "--line-2", values: r.series.map(function (s) { return s.rent; }) }
       ],
       marker: { index: Math.min(years, 15) - 1, label: "You move" },
       yFmt: function (n) { return U.money(n, { short: true }); }, tipFmt: function (n) { return U.money(n); }, endFmt: function (n) { return U.money(n, { short: true }); },

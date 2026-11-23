@@ -74,14 +74,14 @@
     var expMap = {};
     r.expenses.forEach(function (e) { expMap[e.label] = e.value; });
     var segs = [
+      { label: flow >= 0 ? "Cash flow to you" : "Shortfall you cover", value: Math.abs(flow), color: flow >= 0 ? "--green" : "--critical", always: true },
       { label: "Mortgage", value: b ? b.newPi : r.pi, color: "--s1" },
       { label: "Taxes & insurance", value: expMap["Property taxes"] + expMap["Insurance"], color: "--s2" },
       { label: "Repairs & reserves", value: expMap["Repairs"] + expMap["Capital reserves"], color: "--s3" },
       { label: "Vacancy & management", value: r.vacancy + expMap["Management"], color: "--s4" },
-      { label: "HOA & utilities", value: expMap["HOA & utilities"], color: "--s5" },
-      { label: flow >= 0 ? "Cash flow to you" : "Shortfall you cover", value: Math.abs(flow), color: flow >= 0 ? "--green" : "--critical", always: true }
+      { label: "HOA & utilities", value: expMap["HOA & utilities"], color: "--s5" }
     ];
-    Charts.stackedBar($("#rent-bar"), flow >= 0 ? segs : segs.slice(0, 5), { label: "Monthly rent breakdown" });
+    Charts.stackedBar($("#rent-bar"), flow >= 0 ? segs : segs.slice(1), { label: "Monthly rent breakdown" });
     if (flow < 0) {
       $("#rent-bar").insertAdjacentHTML("beforeend", '<p class="small" style="color:#F59A9A;margin-top:8px">Costs exceed rent by ' + U.money(-flow) + " a month.</p>");
     }
@@ -90,8 +90,8 @@
     Charts.lines($("#proj-chart"), {
       x: p.map(function (y) { return y.year === 0 ? "Now" : "Yr " + y.year; }),
       series: [
-        { name: "Equity", color: "--s3", values: p.map(function (y) { return y.equity; }) },
-        { name: "Cash flow", color: "--s2", values: p.map(function (y) { return y.cumCash; }) }
+        { name: "Equity", color: "--line-1", values: p.map(function (y) { return y.equity; }) },
+        { name: "Cash flow", color: "--line-2", values: p.map(function (y) { return y.cumCash; }) }
       ],
       yFmt: function (n) { return U.money(n, { short: true }); }, tipFmt: function (n) { return U.money(n); }, endFmt: function (n) { return U.money(n, { short: true }); },
       tipTitle: function (i) { return i === 0 ? "Today" : "After year " + i; }, label: "Ten-year equity and cash flow projection"

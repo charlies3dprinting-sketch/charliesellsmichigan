@@ -19,7 +19,8 @@
   --on-green: #0E2A33;
   --link: #005C74;
   --sky-1: #053B4B; --sky-2: #0B5469; --sky-3: #157A8F;
-  --s1: #2E9C7E; --s2: #D9822B; --s3: #1170A0; --s4: #C2477A; --s5: #7357C6;
+  --s1: #3D8FD6; --s2: #36A083; --s3: #7D86E2; --s4: #78A637; --s5: #2E9FB2;
+  --line-1: #0B76A0; --line-2: #6E8A1F;
   --good: #0B7A2E; --warning: #8F6200; --critical: #C23434;
   --good-bg: #E3F4E8; --warning-bg: #FCF1D6; --critical-bg: #FBE4E4;
   --grid: #E1EAEA; --axis: #B5C6C8;
@@ -40,7 +41,7 @@
     --deep: #0A3644; --deep-2: #0E4A5C; --deeper: #041820; --on-deep-line: rgba(238, 246, 245, 0.12);
     --green-2: #B0C860; --link: #7FC7D6;
     --sky-1: #041F29; --sky-2: #083F50; --sky-3: #0F5E72;
-    --s1: #2EA586; --s2: #C9792A; --s3: #3C9BD0; --s4: #D0608E; --s5: #8B76D6;
+    --line-1: #3D8FD6; --line-2: #78A637;
     --good: #4CC46A; --warning: #E8B53A; --critical: #EE7272;
     --good-bg: #12321F; --warning-bg: #33290A; --critical-bg: #3A1A1D;
     --grid: #163843; --axis: #2F5662;
@@ -53,7 +54,7 @@
   --deep: #0A3644; --deep-2: #0E4A5C; --deeper: #041820; --on-deep-line: rgba(238, 246, 245, 0.12);
   --green-2: #B0C860; --link: #7FC7D6;
   --sky-1: #041F29; --sky-2: #083F50; --sky-3: #0F5E72;
-  --s1: #2EA586; --s2: #C9792A; --s3: #3C9BD0; --s4: #D0608E; --s5: #8B76D6;
+  --line-1: #3D8FD6; --line-2: #78A637;
   --good: #4CC46A; --warning: #E8B53A; --critical: #EE7272;
   --good-bg: #12321F; --warning-bg: #33290A; --critical-bg: #3A1A1D;
   --grid: #163843; --axis: #2F5662;
@@ -355,7 +356,7 @@ details.more[open] summary { margin-bottom: 14px; }
 .stamp b { font-family: var(--display); font-size: 1.6rem; font-weight: 900; text-transform: uppercase; line-height: 1; }
 .stamp span { font-size: 0.88rem; color: var(--on-deep-2); }
 .stamp.good { border-color: #4CC46A; color: #6FDB8B; }
-.stamp.warning { border-color: #E8B53A; color: #F0C761; }
+.stamp.warning { border-color: #7FC7D6; color: #A6DCE6; }
 .stamp.critical { border-color: #EE7272; color: #F59A9A; }
 
 /* Charts */
@@ -485,7 +486,7 @@ dialog.book::backdrop { background: rgba(8, 19, 37, 0.72); }
 }
 
 /* Charts inside the deep-blue readout always use the dark-surface series steps (validated against the deep blue). */
-.readout { --s1: #2EA586; --s2: #C9792A; --s3: #3C9BD0; --s4: #D0608E; --s5: #8B76D6; }
+.readout { --s1: #3D8FD6; --s2: #36A083; --s3: #7D86E2; --s4: #78A637; --s5: #2E9FB2; }
 .stamp.info { border-color: var(--on-deep-2); color: var(--on-deep); }
 
 [hidden] { display: none !important; }

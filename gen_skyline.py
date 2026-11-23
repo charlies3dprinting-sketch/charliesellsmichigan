@@ -3,7 +3,7 @@
 
 Left to right: Old West Side houses, downtown Ann Arbor and Main Street, Burton Memorial Tower,
 the Michigan Theater with its vertical sign and marquee, the Huron River trees, the Ypsilanti Water Tower
-(limestone shaft, slate dome, bust and flags out front), the Freight House with a train, Cross Street
+(stone shaft, domed cap, the bust and Greek flag out front), the Freight House with a train, Cross Street
 storefronts and Historic East Side houses. On phones the middle third (Burton Tower to the Freight House) stays in view.
 """
 import random
@@ -12,7 +12,7 @@ from pathlib import Path
 random.seed(48197)
 W, GROUND = 1440, 244
 SIL, FAR, FAR_TREE = "#032833", "#0A4658", "#073D4C"
-WIN, CREAM = "#FFE7A3", "#F3EBD3"
+WIN, CREAM = "#E4F1B5", "#EEF6F5"
 PINE, PINE2, LEAF = "#98AC44", "#B0C860", "#0D4A3E"
 SIGN = "#0E5A6E"
 FONT_D = "Big Shoulders Display, Impact, sans-serif"
@@ -75,8 +75,8 @@ def storefront(x, w, h, cols, brackets=True):
 
 a(f'<svg class="skyline" viewBox="0 0 {W} 260" preserveAspectRatio="xMidYMax slice" role="img" '
   f'aria-label="Illustrated dusk skyline from Ann Arbor to Ypsilanti: Burton Tower, the Michigan Theater, the Ypsilanti Water Tower and the Freight House with a train">')
-a('<defs><radialGradient id="flood" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#FFE7A3" stop-opacity="0.22"/>'
-  '<stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient></defs>')
+a('<defs><radialGradient id="flood" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#E4F1B5" stop-opacity="0.2"/>'
+  '<stop offset="1" stop-color="#E4F1B5" stop-opacity="0"/></radialGradient></defs>')
 
 # stars and moon
 for _ in range(26):
@@ -110,7 +110,7 @@ storefront(324, 44, 78, 3); storefront(370, 34, 92, 2); storefront(406, 34, 70, 
 
 # Burton Memorial Tower: square limestone shaft, recessed window bands, clock, belfry, green copper roof
 BX, BW, BTOP = 452, 46, 64
-STONE, STONE_D, STONE_S = "#C9BFA4", "#A69C82", "#3E4D49"
+STONE, STONE_D, STONE_S = "#A9CCD3", "#86AEB8", "#0E4A5C"
 a(f'<ellipse cx="{BX+BW/2}" cy="{GROUND}" rx="60" ry="120" fill="url(#flood)"/>')
 a(f'<rect x="{BX}" y="{BTOP}" width="{BW}" height="{GROUND-BTOP}" fill="{STONE}"/>')
 a(f'<rect x="{BX+BW-9}" y="{BTOP}" width="9" height="{GROUND-BTOP}" fill="{STONE_D}"/>')
@@ -127,14 +127,14 @@ a(f'<rect x="{BX+BW-10}" y="{BTOP-30}" width="7" height="27" fill="{STONE_D}"/>'
 for ox in (BX + 9, BX + 19, BX + 29):
     a(f'<path d="M{ox} {BTOP-7}V{BTOP-22}a3.5 3.5 0 0 1 7 0V{BTOP-7}Z" fill="{STONE_S}"/>')
 a(f'<rect x="{BX}" y="{BTOP-34}" width="{BW}" height="5" fill="{STONE_D}"/>')
-a(f'<path d="M{BX-1} {BTOP-33}L{BX+BW/2} {BTOP-48}L{BX+BW+1} {BTOP-33}Z" fill="#7FA88F"/>')
-a(f'<path d="M{BX+BW/2} {BTOP-48}L{BX+BW+1} {BTOP-33}H{BX+BW/2}Z" fill="#668F77"/>')
+a(f'<path d="M{BX-1} {BTOP-33}L{BX+BW/2} {BTOP-48}L{BX+BW+1} {BTOP-33}Z" fill="#B0C860"/>')
+a(f'<path d="M{BX+BW/2} {BTOP-48}L{BX+BW+1} {BTOP-33}H{BX+BW/2}Z" fill="#98AC44"/>')
 
 # Michigan Theater: tan brick center bay with three arched windows, stepped parapet, corner turrets,
 # vertical MICHIGAN sign and a bulb marquee, between two-story brick neighbors
-TAN, TAN_D, BRICK = "#A98657", "#8C6D45", "#5E4330"
-a(f'<rect x="508" y="174" width="52" height="{GROUND-174}" fill="{BRICK}"/><rect x="505" y="171" width="58" height="5" fill="#4A3424"/>')
-a(f'<rect x="652" y="178" width="58" height="{GROUND-178}" fill="{BRICK}"/><rect x="649" y="175" width="64" height="5" fill="#4A3424"/>')
+TAN, TAN_D, BRICK = "#2C7F93", "#1D687C", "#0E4E60"
+a(f'<rect x="508" y="174" width="52" height="{GROUND-174}" fill="{BRICK}"/><rect x="505" y="171" width="58" height="5" fill="#0A4252"/>')
+a(f'<rect x="652" y="178" width="58" height="{GROUND-178}" fill="{BRICK}"/><rect x="649" y="175" width="64" height="5" fill="#0A4252"/>')
 for (fx, fw) in ((508, 52), (652, 58)):
     windows(fx + 2, 182, fw - 4, 24, 3, 1, 0.9, arched=True)
     a(f'<rect x="{fx+4}" y="{GROUND-22}" width="{fw-8}" height="16" fill="{WIN}" opacity="0.4"/>')
@@ -145,7 +145,7 @@ for tx in (560, 644):
 for wx in (575, 597, 619):
     a(f'<path d="M{wx} 196V160a6 6 0 0 1 12 0V196Z" fill="{WIN}" opacity="0.85"/><path d="M{wx+6} 156V196M{wx} 176H{wx+12}" stroke="{TAN_D}" stroke-width="1.2"/>')
 # vertical sign
-a(f'<rect x="536" y="34" width="26" height="172" rx="3" fill="#6B1F26" stroke="{CREAM}" stroke-width="1.6"/>')
+a(f'<rect x="536" y="34" width="26" height="172" rx="3" fill="#3F5E10" stroke="{CREAM}" stroke-width="1.6"/>')
 for i, ch in enumerate("MICHIGAN"):
     a(f'<text x="549" y="{58+i*19.5:.1f}" text-anchor="middle" font-family="{FONT_D}" font-weight="900" font-size="17" fill="{CREAM}">{ch}</text>')
 for i, by in enumerate(range(40, 202, 8)):
@@ -163,43 +163,38 @@ tree(724, 17); pine(748, 60, PINE2); tree(772, 15)
 
 # ---- YPSILANTI -------------------------------------------------------------
 # Ypsilanti Water Tower: tapered limestone shaft, corbelled band with round windows, tall slate dome
-LIME, LIME_D, LIME_L, SLATE, SLATE_L = "#BFB08C", "#9C8E6C", "#A99B78", "#2F3D3E", "#455555"
+LIME, LIME_D, LIME_L, SLATE, SLATE_L = "#B3D3C9", "#8DB3A8", "#9CC2B7", "#0B4E62", "#1B6A80"
 a(f'<ellipse cx="830" cy="{GROUND}" rx="66" ry="150" fill="url(#flood)"/>')
 a(f'<path d="M798 {GROUND}L802 102H858L862 {GROUND}Z" fill="{LIME}"/>')
 a(f'<path d="M846 102H858L862 {GROUND}H849Z" fill="{LIME_D}"/>')
 for cy in range(110, GROUND - 3, 7):
     a(f'<path d="M801 {cy}H859" stroke="{LIME_L}" stroke-width="0.9" opacity="0.8"/>')
-a(f'<path d="M818 {GROUND}V229a6 6 0 0 1 12 0V{GROUND}Z" fill="#4B4334"/>')
+a(f'<path d="M818 {GROUND}V229a6 6 0 0 1 12 0V{GROUND}Z" fill="#0E4A5C"/>')
 for (wx, wy) in ((815, 116), (837, 116)):
-    a(f'<circle cx="{wx}" cy="{wy}" r="3.6" fill="#3E392E" stroke="{LIME_D}" stroke-width="1.2"/>')
-a(f'<rect x="796" y="94" width="68" height="8" fill="{LIME_D}"/><rect x="799" y="102" width="62" height="3" fill="#867A5C"/>')
+    a(f'<circle cx="{wx}" cy="{wy}" r="3.6" fill="#0E4A5C" stroke="{LIME_D}" stroke-width="1.2"/>')
+a(f'<rect x="796" y="94" width="68" height="8" fill="{LIME_D}"/><rect x="799" y="102" width="62" height="3" fill="#76A094"/>')
 a(f'<path d="M800 94V66C800 30 860 30 860 66V94Z" fill="{SLATE}"/>')
-a(f'<path d="M842 36C856 42 860 54 860 66V94H846V66C846 52 846 42 842 36Z" fill="#253233"/>')
+a(f'<path d="M842 36C856 42 860 54 860 66V94H846V66C846 52 846 42 842 36Z" fill="#083D4D"/>')
 for k, sy in enumerate(range(44, 94, 6)):
     a(f'<path d="M{801 if sy > 56 else 806} {sy}Q830 {sy+2.5} {859 if sy > 56 else 854} {sy}" stroke="{SLATE_L}" stroke-width="0.9" fill="none"/>')
 a(f'<rect x="828" y="27" width="4" height="7" fill="{SLATE}"/>')
 # bust of Demetrios Ypsilantis and the two flagpoles out front
-a(f'<rect x="826" y="{GROUND-16}" width="8" height="16" fill="#E8E3D4"/><rect x="824" y="{GROUND-17}" width="12" height="3" fill="#E8E3D4"/>')
-a(f'<path d="M824 {GROUND-17}q6 -7 12 0Z" fill="#E8E3D4"/><circle cx="830" cy="{GROUND-23}" r="3.2" fill="#E8E3D4"/>')
-for (px, flag) in ((812, "us"), (848, "gr")):
-    a(f'<path d="M{px} {GROUND}V186" stroke="#D9D4C6" stroke-width="1.2"/>')
+a(f'<rect x="826" y="{GROUND-16}" width="8" height="16" fill="#E6F1EF"/><rect x="824" y="{GROUND-17}" width="12" height="3" fill="#E6F1EF"/>')
+a(f'<path d="M824 {GROUND-17}q6 -7 12 0Z" fill="#E6F1EF"/><circle cx="830" cy="{GROUND-23}" r="3.2" fill="#E6F1EF"/>')
+for (px, flag) in ((848, "gr"),):
+    a(f'<path d="M{px} {GROUND}V186" stroke="#C9DCDD" stroke-width="1.2"/>')
     fx, fy = px + 0.6, 187
-    if flag == "us":
-        for s in range(7):
-            a(f'<rect x="{fx}" y="{fy + s*1.3:.1f}" width="14" height="1.3" fill="{"#B8333B" if s % 2 == 0 else "#F5F1E6"}"/>')
-        a(f'<rect x="{fx}" y="{fy}" width="6" height="5.2" fill="#24407A"/>')
-    else:
-        for s in range(9):
-            a(f'<rect x="{fx}" y="{fy + s*1.0:.1f}" width="14" height="1" fill="{"#2D6DB5" if s % 2 == 0 else "#F5F1E6"}"/>')
-        a(f'<rect x="{fx}" y="{fy}" width="5" height="5" fill="#2D6DB5"/><path d="M{fx+2.5} {fy}V{fy+5}M{fx} {fy+2.5}H{fx+5}" stroke="#F5F1E6" stroke-width="1"/>')
+    for s in range(9):
+        a(f'<rect x="{fx}" y="{fy + s*1.0:.1f}" width="14" height="1" fill="{"#2D6DB5" if s % 2 == 0 else "#F5F9F8"}"/>')
+    a(f'<rect x="{fx}" y="{fy}" width="5" height="5" fill="#2D6DB5"/><path d="M{fx+2.5} {fy}V{fy+5}M{fx} {fy+2.5}H{fx+5}" stroke="#F5F9F8" stroke-width="1"/>')
 
 # Freight House: long brick depot with a deep overhanging roof and a painted sign
-a(f'<path d="M878 194L894 178H1006L1022 194Z" fill="#26373A"/>')
-a(f'<rect x="888" y="193" width="126" height="{GROUND-193}" fill="#6A3A2B"/>')
+a(f'<path d="M878 194L894 178H1006L1022 194Z" fill="#0B3F4E"/>')
+a(f'<rect x="888" y="193" width="126" height="{GROUND-193}" fill="#4E6B22"/>')
 for dx in (900, 938, 976):
-    a(f'<rect x="{dx}" y="208" width="24" height="36" fill="#4C281D"/><path d="M{dx} 208l24 36M{dx+24} 208l-24 36" stroke="#5E3427" stroke-width="1.2"/>')
+    a(f'<rect x="{dx}" y="208" width="24" height="36" fill="#3B5419"/><path d="M{dx} 208l24 36M{dx+24} 208l-24 36" stroke="#5E7F2A" stroke-width="1.2"/>')
 a(f'<rect x="914" y="196" width="76" height="10" rx="1.5" fill="{CREAM}"/>')
-a(f'<text x="952" y="203.8" text-anchor="middle" font-family="{FONT_B}" font-weight="800" font-size="6.8" letter-spacing="1.3" fill="#4C281D">FREIGHT HOUSE</text>')
+a(f'<text x="952" y="203.8" text-anchor="middle" font-family="{FONT_B}" font-weight="800" font-size="6.8" letter-spacing="1.3" fill="#3B5419">FREIGHT HOUSE</text>')
 a(f'<path d="M1022 194h8v50h-8Z" fill="{SIL}"/>')
 
 # Cross Street storefronts

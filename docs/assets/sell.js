@@ -85,9 +85,8 @@
       ? "after " + U.money(r.sellingCosts) + " in commissions and closing costs (" + U.pct(r.sellingCosts / r.price * 100, 1) + " of the price)"
       : "";
     var colors = { payoff: "--s1", commission: "--s2", transfer: "--s3", title: "--s4", other: "--s5" };
-    var segs = [];
+    var segs = [{ label: "Your take-home", value: Math.max(0, r.net), color: "--green", always: true }];
     r.items.forEach(function (i) { segs.push({ label: i.label, value: i.value, color: colors[i.key] }); });
-    segs.push({ label: "Your take-home", value: Math.max(0, r.net), color: "--green", always: true });
     Charts.stackedBar($("#net-bar"), segs, { label: "Sale price breakdown" });
     $("#n-tt").textContent = "Transfer tax here: " + U.money(r.transfer.state) + " state plus " + U.money(r.transfer.county) +
       " county revenue stamps. Some sellers whose home lost value qualify for a state exemption. Ask me.";
