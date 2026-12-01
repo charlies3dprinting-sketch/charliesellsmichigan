@@ -21,7 +21,7 @@ SRC = ROOT / "src"
 # Once charliesellsmichigan.com's DNS points at GitHub Pages (A records to 185.199.108-111.153, CNAME www to
 # charlies3dprinting-sketch.github.io), set this to "charliesellsmichigan.com". Canonical links, the sitemap and
 # social previews then switch to the domain, and GitHub redirects the old github.io addresses to it.
-CUSTOM_DOMAIN = ""
+CUSTOM_DOMAIN = "charliesellsmichigan.com"
 GITHUB_URL = "https://charlies3dprinting-sketch.github.io/charliesellsmichigan/"
 SITE_URL = f"https://{CUSTOM_DOMAIN}/" if CUSTOM_DOMAIN else GITHUB_URL
 

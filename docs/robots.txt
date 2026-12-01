@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://charlies3dprinting-sketch.github.io/charliesellsmichigan/sitemap.xml
+Sitemap: https://charliesellsmichigan.com/sitemap.xml
