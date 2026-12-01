@@ -40,20 +40,25 @@ window.SITE = {
 
   /* Median sale prices. Map positions are projected from real lat/long. */
   areas: [
-    { id: "dexter", name: "Dexter", zip: "48130", median: 565000, yoy: 10.5, period: "3 mo. ending Jun 2026", source: "Redfin, ZIP 48130", x: 76, y: 36, short: "Dexter", lx: 88, ly: 33, la: "start",
+    { id: "dexter", page: "dexter/", name: "Dexter", zip: "48130", median: 565000, yoy: 10.5, period: "3 mo. ending Jun 2026", source: "Redfin, ZIP 48130", x: 76, y: 36, short: "Dexter", lx: 88, ly: 33, la: "start",
       vibe: "Village downtown on the Huron, Mill Creek Park, and newer builds on the edges." },
-    { id: "a2", name: "Ann Arbor", zip: "City", median: 502500, yoy: null, period: "Jun 2026", source: "Zillow, city of Ann Arbor", x: 255, y: 132, short: "Ann Arbor", lx: 243, ly: 128, la: "end",
+    { id: "a2", page: "ann-arbor/", name: "Ann Arbor", zip: "City", median: 502500, yoy: null, period: "Jun 2026", source: "Zillow, city of Ann Arbor", x: 255, y: 132, short: "Ann Arbor", lx: 243, ly: 128, la: "end",
       vibe: "Tree Town. Walkable downtown, Kerrytown, the Huron River trails and U-M." },
-    { id: "saline", name: "Saline", zip: "48176", median: 500000, yoy: 0.0, period: "3 mo. ending Aug 2026", source: "Redfin, ZIP 48176", x: 207, y: 321, short: "Saline", lx: 219, ly: 318, la: "start",
+    { id: "saline", page: "saline/", name: "Saline", zip: "48176", median: 500000, yoy: 0.0, period: "3 mo. ending Aug 2026", source: "Redfin, ZIP 48176", x: 207, y: 321, short: "Saline", lx: 219, ly: 318, la: "start",
       vibe: "Small-town Main Street and newer neighborhoods, about 15 minutes to Ann Arbor." },
-    { id: "pittsfield", name: "Pittsfield & South A2", zip: "48108", median: 449000, yoy: 6.9, period: "3 mo. ending Aug 2026", source: "Redfin, ZIP 48108", x: 307, y: 216, short: "Pittsfield", lx: 295, ly: 224, la: "end",
+    { id: "pittsfield", page: "pittsfield-township/", name: "Pittsfield & South A2", zip: "48108", median: 449000, yoy: 6.9, period: "3 mo. ending Aug 2026", source: "Redfin, ZIP 48108", x: 307, y: 216, short: "Pittsfield", lx: 295, ly: 224, la: "end",
       vibe: "Ann Arbor mailing address, big parks, and a short drive to everything." },
-    { id: "ypsitwp", name: "West Ypsi & Ypsi Twp", zip: "48197", median: 363000, yoy: 2.7, period: "3 mo. ending Aug 2026", source: "Redfin, ZIP 48197", x: 378, y: 262, short: "W. Ypsi", lx: 378, ly: 286, la: "middle",
+    { id: "ypsitwp", page: "ypsilanti-township/", name: "West Ypsi & Ypsi Twp", zip: "48197", median: 363000, yoy: 2.7, period: "3 mo. ending Aug 2026", source: "Redfin, ZIP 48197", x: 378, y: 262, short: "W. Ypsi", lx: 378, ly: 286, la: "middle",
       vibe: "Newer subdivisions, Ford Lake, and quick hops onto I-94." },
-    { id: "belleville", name: "Belleville", zip: "48111", median: 355000, yoy: -1.4, period: "3 mo. ending Jun 2026", source: "Redfin, ZIP 48111", x: 575, y: 274, short: "Belleville", lx: 575, ly: 297, la: "middle",
+    { id: "belleville", page: "belleville/", name: "Belleville", zip: "48111", median: 355000, yoy: -1.4, period: "3 mo. ending Jun 2026", source: "Redfin, ZIP 48111", x: 575, y: 274, short: "Belleville", lx: 575, ly: 297, la: "middle",
       vibe: "Belleville Lake, more house for the money, and 10 minutes to Metro Airport." },
-    { id: "ypsi", name: "Ypsilanti", zip: "City", median: 270000, yoy: -3.2, period: "3 mo. ending Aug 2026", source: "Redfin, city of Ypsilanti", x: 414, y: 198, short: "Ypsilanti", lx: 426, ly: 192, la: "start",
-      vibe: "Depot Town, Water Street, EMU and some of the best old houses in the county." }
+    { id: "ypsi", page: "ypsilanti/", name: "Ypsilanti", zip: "City", median: 270000, yoy: -3.2, period: "3 mo. ending Aug 2026", source: "Redfin, city of Ypsilanti", x: 414, y: 198, short: "Ypsilanti", lx: 426, ly: 192, la: "start",
+      vibe: "Depot Town, Water Street, EMU and some of the best old houses in the county." },
+    /* Not on the homepage map (they sit past its edges), but listed on the neighborhood pages */
+    { id: "chelsea", page: "chelsea/", name: "Chelsea", zip: "City", median: 382309, yoy: 7.7, period: "3 mo. ending Jul 2026", source: "Redfin, city of Chelsea", map: false, short: "Chelsea",
+      vibe: "Small-city downtown, the Purple Rose Theatre and quick access to state recreation land." },
+    { id: "milan", page: "milan/", name: "Milan", zip: "City", median: 340000, yoy: 5.8, period: "3 mo. ending Aug 2026", source: "Redfin, city of Milan", map: false, short: "Milan",
+      vibe: "A historic Main Street on US-23, about 25 minutes south of Ann Arbor." }
   ],
 
   testimonials: [

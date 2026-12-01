@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var S = window.SITE, $ = U.$, NS = "http://www.w3.org/2000/svg";
-  var areas = S.areas.slice();
+  var areas = S.areas.filter(function (a) { return a.map !== false; });
   var budgetEl = $("#budget"), out = $("#budget-out"), placesG = $("#places"), chips = $("#area-chips"), panel = $("#area-panel"), fitLine = $("#fit-line");
   var selected = "ypsi";
 
@@ -60,7 +60,8 @@
       "<div><b>" + U.money(p.monthly) + "</b><span>per month, all-in, first year</span></div>" +
       "</div>" +
       '<p class="src">' + U.esc(a.period) + ", " + U.esc(a.source) + ". Payment uses a " + S.rate.thirty + "% rate (Freddie Mac, " + S.rate.asOf + ") with a typical first-year tax bill, insurance and PMI.</p>" +
-      '<button class="btn btn-green btn-sm" type="button" id="ask-area">Ask Charlie about ' + U.esc(a.name) + "</button>";
+      '<div class="area-acts"><a class="btn btn-green btn-sm" href="' + U.esc(a.page) + '">' + U.esc(a.name) + " guide: taxes, schools, streets</a>" +
+      '<button class="btn btn-ghost btn-sm" type="button" id="ask-area">Ask Charlie about ' + U.esc(a.name) + "</button></div>";
     $("#ask-area").addEventListener("click", function () {
       window.openBooking({ topic: "Buying", note: "I'm curious about " + a.name + " (budget around " + U.money(budget) + ")." });
     });

@@ -57,6 +57,36 @@
     }).then(function (r) { if (!r.ok) throw new Error("bad status"); return { preview: false }; });
   };
 
+  /* Inline lead forms (listing alerts, investor list, guide questions). Any <form data-lead="Topic"> works:
+     named fields are sent as-is, and a sibling .lead-done replaces the form once it's sent. */
+  U.$$("form[data-lead]").forEach(function (f) {
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var err = U.$(".lead-err", f), payload = { topic: f.getAttribute("data-lead"), page: document.title, url: location.href };
+      U.$$("input, select, textarea", f).forEach(function (el) {
+        if (!el.name) return;
+        if ((el.type === "checkbox" || el.type === "radio")) {
+          if (!el.checked) return;
+          payload[el.name] = payload[el.name] ? payload[el.name] + ", " + el.value : el.value;
+        } else if (el.value.trim()) payload[el.name] = el.value.trim();
+      });
+      if (!payload.name) { err.textContent = "Add your name so Charlie knows who's asking."; return; }
+      if (!payload.email && !payload.phone) { err.textContent = "Add an email or a phone number so Charlie can reach you."; return; }
+      if (payload.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) { err.textContent = "That email doesn't look right."; return; }
+      err.textContent = "";
+      payload._subject = (f.getAttribute("data-subject") || "Website request") + ": " + (payload.area || payload.topic);
+      var btn = U.$('button[type="submit"]', f), label = btn.textContent;
+      btn.disabled = true; btn.textContent = "Sending…";
+      U.sendLead(payload).then(function (res) {
+        f.hidden = true;
+        var done = f.parentNode.querySelector(".lead-done");
+        if (done) { done.hidden = false; var pv = U.$(".lead-preview", done); if (pv) pv.hidden = !res.preview; done.focus && done.focus(); }
+      }).catch(function () {
+        err.textContent = "That didn't go through. Call or text Charlie at " + S.phone + " instead.";
+      }).then(function () { btn.disabled = false; btn.textContent = label; });
+    });
+  });
+
   /* Booking dialog */
   var dlg = U.$("#book");
   if (!dlg) return;
